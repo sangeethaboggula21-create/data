@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.impute import SimpleImputer # Corrected: SimpleImputer instead of simple IterativeImputer
+#sample dataset with missing values
+data={'Age':[25,30,None,22,None,289], # Corrected: none to None
+      'salary':[50000,None,60000,52000,50000,None] # Corrected: none to None
+}
+df=pd.DataFrame(data)
+print("original data:") # Corrected: df(...) to print(...)
+print(df)
+#create the imputation model
+imputer=SimpleImputer(strategy='mean') # Corrected: simple to SimpleImputer
+#fitting and transforming the data
+df_imputed=pd.DataFrame(imputer.fit_transform(df),columns=df.columns) # Corrected: pd.data frame and added comma
+print("\n data mean Imputation data:")
+print(df_imputed)
